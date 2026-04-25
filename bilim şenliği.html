@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Batman Dijital Flora Atlası | Yenilebilir Bitkiler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #faf5ff 100%);
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Apple Liquid Glass Efekti */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(160%);
+            -webkit-backdrop-filter: blur(25px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid white;
+            border-radius: 1rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .glass-button:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.2) !important;
+            border-color: #22c55e !important;
+            color: #14532d;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d;
+        }
+
+        .plant-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 1.5rem 1.5rem 0 0;
+            transition: transform 0.5s ease;
+        }
+
+        .plant-card:hover .plant-img {
+            transform: scale(1.04);
+        }
+
+        /* İnce Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <div class="max-w-4xl mx-auto px-4 py-10 relative z-10">
+        
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <div class="inline-block p-4 glass-panel mb-6">
+                <i class="fa-solid fa-leaf text-4xl text-green-600"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+                Batman Flora Atlası
+            </h1>
+            <p class="text-lg text-gray-600 max-w-lg mx-auto font-medium">
+                Bölgemizin yenilebilir bitki mirasını keşfedin.
+            </p>
+        </header>
+
+        <!-- YOUTUBE VİDEOSU -->
+        <section class="mb-14">
+            <div class="glass-panel p-2">
+                <!-- 16:9 oranını koruyan duyarlı container -->
+                <div class="relative w-full pb-[56.25%] bg-black/5 rounded-2xl overflow-hidden border border-white/50 shadow-inner">
+                    <!-- Videonuzun Doğrudan YouTube Oynatıcısı -->
+                    <iframe 
+                        class="absolute inset-0 w-full h-full"
+                        src="https://www.youtube.com/embed/6VHACkPywB0?rel=0" 
+                        title="Batman'ın Yenilebilir Otları" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="p-3 text-center bg-white/40 backdrop-blur-sm rounded-b-xl mt-2 flex justify-center items-center">
+                    <h3 class="font-semibold text-gray-800 text-sm">
+                        <i class="fa-solid fa-circle-play text-red-600 mr-1"></i> Batman'ın Yenilebilir Otları Belgeseli
+                    </h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Bölümü -->
+        <section id="quiz-section" class="mb-20">
+            <div class="glass-panel p-6 md:p-10">
+                <div id="quiz-intro" class="text-center py-4">
+                    <h2 class="text-2xl font-bold mb-4">Bilgi Sınaması</h2>
+                    <p class="text-gray-500 mb-8">Batman'ın bitkilerini ne kadar tanıyorsun? 10 soruluk testi çöz ve puanını gör.</p>
+                    <button onclick="startQuiz()" class="glass-button w-full md:w-auto px-12 py-4 text-lg text-white bg-green-600 border-0 shadow-lg shadow-green-100">
+                        Testi Başlat
+                    </button>
+                </div>
+
+                <div id="quiz-container" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="q-count" class="text-xs font-bold text-gray-400 tracking-widest uppercase">Soru 1 / 10</span>
+                        <div id="live-score" class="text-sm font-bold text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-100">Puan: 0</div>
+                    </div>
+                    <div class="w-full h-1.5 bg-gray-100 rounded-full mb-8 overflow-hidden">
+                        <div id="q-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                    <h3 id="q-text" class="text-xl md:text-2xl font-semibold mb-8 text-gray-800 leading-snug">Soru yükleniyor...</h3>
+                    <div id="q-options" class="flex flex-col gap-3 mb-8"></div>
+                    <div class="flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="glass-button px-8 py-3 text-blue-600 hidden bg-white/90">
+                            Sonraki <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-6">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                        <i class="fa-solid fa-trophy text-4xl text-yellow-500"></i>
+                    </div>
+                    <h2 class="text-3xl font-black mb-8">Sonuçların</h2>
+                    <div class="flex justify-center gap-4 mb-10">
+                        <div class="glass-panel p-5 min-w-[120px]">
+                            <p class="text-[10px] font-bold text-gray-400 mb-1">PUAN</p>
+                            <p id="res-score" class="text-3xl font-black text-blue-500">0</p>
+                        </div>
+                        <div class="glass-panel p-5 min-w-[120px]">
+                            <p class="text-[10px] font-bold text-gray-400 mb-1">DOĞRU</p>
+                            <p id="res-correct" class="text-3xl font-black text-emerald-500">0</p>
+                        </div>
+                    </div>
+                    <button onclick="location.reload()" class="glass-button px-10 py-4 text-gray-700">Baştan Başla</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atlas Bölümü -->
+        <section id="atlas-section">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Dijital Flora Atlası</h2>
+            <div id="atlas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Kartlar JS ile gelecek -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- Bitki Verileri (İnternet Linkleri) ---
+        const plants = [
+            { name: "Işkın (Uçkun)", latin: "Rheum ribes", desc: "Batman ve çevresindeki yüksek dağlarda yetişir. Ekşi, mayhoş tadıyla 'Yayla Muzu' olarak da bilinir. C vitamini deposudur.", img: "https://sofyaninarkabahcesi.nl/cdn/shop/files/iskinsirkesi-iskinsirkesi.jpg?v=1768609684" },
+            { name: "Kenger", latin: "Gundelia tournefortii", desc: "Batman sofralarının vazgeçilmezidir. Dikenli yapısından arındırıldıktan sonra yemeği yapılır. Kökünden meşhur kenger sakızı elde edilir.", img: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gundelia_tournefortii.jpg" },
+            { name: "Yemlik", latin: "Tragopogon", desc: "Bahar aylarında kırlardan toplanır. Çiğ olarak tuzlanıp yenir. Oldukça besleyici ve iştah açıcı bir bitkidir.", img: "https://cdn.yemek.com/mncrop/940/625/uploads/2023/12/yemlik-otu-shutter2.jpg" },
+            { name: "Madımak", latin: "Polygonum cognatum", desc: "Genellikle bulgurla pişirilen madımak, Batman mutfağında sevilerek tüketilir. Kurutularak kışın da kullanılabilir.", img: "https://www.eskitadinda.com/img/saglikli_yasam/6/madimak-otu-faydalari-nelerdir-nasil-hazirlanir_526_2.jpg" },
+            { name: "Ebegümeci", latin: "Malva sylvestris", desc: "Batman bahçelerinde kendiliğinden yetişir. Göğsü yumuşatıcı etkisiyle bilinir. Zeytinyağlı yemeği veya kavurması yapılır.", img: "https://www.afyonturkeligazetesi.com/images/files/2023/12/6579f38f6fbc4.jpg" },
+            { name: "Isırgan Otu", latin: "Urtica dioica", desc: "Şifa kaynağı ısırgan, çorbalarda ve böreklerde kullanılır. Batman'da özellikle bağışıklığı güçlendirmek için tüketilir.", img: "https://www.eskitadinda.com/img/saglikli_yasam/4/isirgan-otu-nedir-faydalari-nelerdir_514_2.jpg" },
+            { name: "Sirken", latin: "Chenopodium album", desc: "Yabani ıspanak olarak da bilinir. Vitamin ve mineral bakımından zengindir. Kavrularak veya börek harcı olarak tüketilir.", img: "https://cdn.yemek.com/mncrop/940/625/uploads/2015/10/sirken.jpg" },
+            { name: "Kuzukulağı", latin: "Rumex acetosella", desc: "Ekşi tadıyla salatalara lezzet katar. Batman'da çocukların doğadan toplayıp yemeyi en sevdiği bitkilerden biridir.", img: "https://toprakana.com.tr/wp-content/uploads/2021/12/dogal-kuzukulagi-fidesi.jpg" },
+            { name: "Yabani Semizotu", latin: "Portulaca oleracea", desc: "Kalp dostu omega-3 bakımından en zengin bitkidir. Batman'da özellikle sarımsaklı yoğurtla mezesi yapılır.", img: "https://cdn.e-psikiyatri.com/content/images/yabani-semizotu-nedir-45074.jpg?t=1714461215" },
+            { name: "Hardal Otu", latin: "Sinapis arvensis", desc: "Batman ovalarını baharda sarıya boyayan çiçektir. Genç yaprakları haşlanıp limonla salata olarak yenir.", img: "https://image.cnnturk.com/i/cnnturk/75/740x416/60f7e20dc8c3731b9031c219.jpg" }
+        ];
+
+        // --- Quiz Mantığı ---
+        const questions = [
+            { q: "Batman'da 'Yayla Muzu' olarak bilinen ekşi bitki hangisidir?", o: ["Kenger", "Işkın", "Madımak", "Sirken"], a: 1 },
+            { q: "Kökünden sakız elde edilen Batman'a özgü dikenli bitki hangisidir?", o: ["Kenger", "Yemlik", "Hardal", "Ebegümeci"], a: 0 },
+            { q: "Salatalara ekşi tadını veren 'ok başı' yapraklı bitki hangisidir?", o: ["Sirken", "Isırgan", "Kuzukulağı", "Yemlik"], a: 2 },
+            { q: "Omega-3 bakımından en zengin Batman'da yoğurtla yenen yabani ot?", o: ["Semizotu", "Ebegümeci", "Hardal", "Işkın"], a: 0 },
+            { q: "Çiğ olarak tuzlanıp yenilen bahar bitkisi hangisidir?", o: ["Madımak", "Yemlik", "Sirken", "Isırgan"], a: 1 },
+            { q: "Mor çiçekleri olan ve göğsü yumuşatan bitki?", o: ["Ebegümeci", "Hardal", "Kenger", "Semizotu"], a: 0 },
+            { q: "Bulgurla pişirilen ve Batman'da kışlık hazırlanan bitki?", o: ["Madımak", "Işkın", "Yemlik", "Kenger"], a: 0 },
+            { q: "Yabani ıspanak olarak bilinen mineralli ot?", o: ["Hardal", "Semizotu", "Sirken", "Isırgan"], a: 2 },
+            { q: "Batman ovalarını sarıya boyayan, salatası yapılan bitki?", o: ["Semizotu", "Hardal Otu", "Işkın", "Yemlik"], a: 1 },
+            { q: "Dokunulduğunda yakan ama şifa deposu olan bitki?", o: ["Kenger", "Sirken", "Isırgan Otu", "Madımak"], a: 2 }
+        ];
+
+        let currentQ = 0, score = 0, correct = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            document.getElementById('next-btn').classList.add('hidden');
+            const q = questions[currentQ];
+            document.getElementById('q-count').innerText = `Soru ${currentQ + 1} / 10`;
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-progress').style.width = `${((currentQ + 1) / 10) * 100}%`;
+            const options = document.getElementById('q-options');
+            options.innerHTML = '';
+            q.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'glass-button w-full p-4 text-left flex items-center bg-white/60';
+                btn.innerHTML = `<span class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-4 text-xs font-bold text-gray-400">${String.fromCharCode(65 + idx)}</span>${opt}`;
+                btn.onclick = () => selectOption(idx, btn);
+                options.appendChild(btn);
+            });
+        }
+
+        function selectOption(idx, btn) {
+            const correctIdx = questions[currentQ].a;
+            const btns = document.getElementById('q-options').querySelectorAll('button');
+            btns.forEach(b => b.disabled = true);
+            if (idx === correctIdx) {
+                btn.classList.add('correct');
+                score += 10; correct++;
+            } else {
+                btn.classList.add('wrong');
+                btns[correctIdx].classList.add('correct');
+            }
+            document.getElementById('live-score').innerText = `Puan: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < 10) loadQuestion();
+            else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('res-score').innerText = score;
+                document.getElementById('res-correct').innerText = correct;
+            }
+        }
+
+        // --- Atlas Render ---
+        function renderAtlas() {
+            const grid = document.getElementById('atlas-grid');
+            plants.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel plant-card overflow-hidden flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="overflow-hidden bg-gray-200">
+                        <img src="${p.img}" alt="${p.name}" class="plant-img" loading="lazy">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-extrabold text-gray-800">${p.name}</h3>
+                        <p class="text-xs font-bold text-green-600 italic mb-3">${p.latin}</p>
+                        <p class="text-gray-600 text-sm leading-relaxed flex-1">${p.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAtlas);
+    </script>
+</body>
+</html>
